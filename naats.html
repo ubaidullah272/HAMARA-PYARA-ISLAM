@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HAMARA PYARA ISLAM | Naats</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0} body{ background:#061810;color:white; font-family:Arial,sans-serif; padding-bottom:125px; } header{ background:linear-gradient(135deg,#164a30,#06170e); padding:25px 15px;text-align:center; border-bottom:2px solid #d9b65b; } header h1{color:#f0d58c;font-size:25px} header p{color:#c7d7c9;margin-top:8px;font-size:12px} .topbar{ display:flex;justify-content:space-between; align-items:center;padding:13px; background:#0c291c; position:sticky;top:0;z-index:5; border-bottom:1px solid #315a3c; } .topbar button{ background:#d9b65b;color:#102317; border:0;border-radius:20px; padding:9px 15px;font-weight:bold; cursor:pointer; } .container{max-width:950px;margin:auto;padding:16px} .search{ width:100%;padding:14px; border-radius:12px;border:1px solid #d9b65b; background:#102b20;color:white; outline:none;margin:15px 0; } .title{ color:#f0d58c;font-size:19px; margin:20px 0 13px; } .categories{ display:grid;grid-template-columns:repeat(4,1fr); gap:9px; } .category{ padding:14px 5px;background:#103523; border:1px solid #315b3e; color:white;border-radius:12px; cursor:pointer; } .category.active{background:#d9b65b;color:#102317;font-weight:bold} .category span{display:block;font-size:24px;margin-bottom:6px} .category small{font-size:11px} .reciters{ display:grid;grid-template-columns:repeat(3,1fr); gap:10px; } .reciter{ background:#102b20;border:1px solid #315b3e; border-radius:13px;padding:13px 5px; text-align:center;cursor:pointer; } .reciter .pic{ width:55px;height:55px;margin:auto auto 9px; border-radius:50%;display:grid;place-items:center; background:linear-gradient(135deg,#d9b65b,#22543a); font-size:26px; overflow:hidden; } .reciter .pic img{ width:100%;height:100%;object-fit:cover; } .reciter h3{font-size:12px;color:#f0d58c} .reciter small{font-size:10px;color:#b7c9ba} .list{display:grid;gap:10px} .song{ display:flex;align-items:center;gap:8px; background:#102b20;padding:12px; border:1px solid #28533a;border-radius:13px; transition:0.2s; } .song.playing{ border-color:#d9b65b; background:#153829; } .cover{ width:46px;height:46px;flex-shrink:0; background:linear-gradient(135deg,#d9b65b,#185337); border-radius:10px;display:grid; place-items:center;font-size:22px; } .info{flex:1;min-width:0} .info h3{font-size:13px;color:#f0d58c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .info p{font-size:10px;color:#b7c9ba;margin-top:5px} .song button{ border:0;border-radius:9px; padding:8px 9px;background:#1c4930; color:white; cursor:pointer; font-size:13px; } .song .play{background:#d9b65b;color:#102317;font-weight:bold} .song .fav{color:#ff8598} .empty{ text-align:center;padding:30px; color:#b7c9ba;background:#102b20; border-radius:12px; } .player{ position:fixed;bottom:0;left:0;right:0; background:#092318; border-top:2px solid #d9b65b; padding:12px;z-index:10; box-shadow:0 -5px 20px #0008; } .player-inner{ max-width:850px;margin:auto; display:flex;align-items:center;gap:10px; } .player-info{flex:1;min-width:0} .player-info h3{ color:#f0d58c;font-size:12px; overflow:hidden;text-overflow:ellipsis;white-space:nowrap; } .player-info p{color:#b7c9ba;font-size:10px} .controls{display:flex;align-items:center;gap:5px} .controls button{ background:transparent;border:0;color:white; font-size:20px;padding:5px; cursor:pointer; } .controls .main{ background:#d9b65b;color:#102317; border-radius:50%;width:38px;height:38px; } .progress{ max-width:850px;margin:8px auto 0; display:flex;gap:8px;align-items:center; font-size:10px;color:#b7c9ba; } .progress input{flex:1;accent-color:#d9b65b} audio{display:none} footer{text-align:center;padding:25px;color:#b7c9ba;font-size:11px} @media(max-width:480px){ .categories{grid-template-columns:repeat(2,1fr)} .reciters{grid-template-columns:repeat(2,1fr)} .song button{padding:7px} }
+*{box-sizing:border-box;margin:0;padding:0} body{ background:#061810;color:white; font-family:Arial,sans-serif; padding-bottom:120px; } header{ background:linear-gradient(135deg,#164a30,#06170e); padding:25px 15px;text-align:center; border-bottom:2px solid #d9b65b; } header h1{color:#f0d58c;font-size:25px} header p{color:#c7d7c9;margin-top:8px;font-size:12px} .topbar{ display:flex;justify-content:space-between; align-items:center;padding:13px; background:#0c291c; position:sticky;top:0;z-index:5; border-bottom:1px solid #315a3c; } .topbar button{ background:#d9b65b;color:#102317; border:0;border-radius:20px; padding:9px 15px;font-weight:bold; } .container{max-width:950px;margin:auto;padding:16px} .search{ width:100%;padding:14px; border-radius:12px;border:1px solid #d9b65b; background:#102b20;color:white; outline:none;margin:15px 0; } .title{ color:#f0d58c;font-size:19px; margin:20px 0 13px; } .categories{ display:grid;grid-template-columns:repeat(4,1fr); gap:9px; } .category{ padding:14px 5px;background:#103523; border:1px solid #315b3e; color:white;border-radius:12px; } .category.active{background:#d9b65b;color:#102317} .category span{display:block;font-size:24px;margin-bottom:6px} .category small{font-size:11px} .reciters{ display:grid;grid-template-columns:repeat(3,1fr); gap:10px; } .reciter{ background:#102b20;border:1px solid #315b3e; border-radius:13px;padding:13px 5px; text-align:center;cursor:pointer; } .reciter .pic{ width:55px;height:55px;margin:auto auto 9px; border-radius:50%;display:grid;place-items:center; background:linear-gradient(135deg,#d9b65b,#22543a); font-size:26px; } .reciter h3{font-size:12px;color:#f0d58c} .reciter small{font-size:10px;color:#b7c9ba} .list{display:grid;gap:10px} .song{ display:flex;align-items:center;gap:10px; background:#102b20;padding:12px; border:1px solid #28533a;border-radius:13px; } .cover{ width:48px;height:48px;flex-shrink:0; background:linear-gradient(135deg,#d9b65b,#185337); border-radius:10px;display:grid; place-items:center;font-size:23px; } .info{flex:1;min-width:0} .info h3{font-size:13px;color:#f0d58c} .info p{font-size:10px;color:#b7c9ba;margin-top:5px} .song button{ border:0;border-radius:9px; padding:9px;background:#1c4930; color:white; } .song .play{background:#d9b65b;color:#102317} .song .fav{color:#ff8598} .empty{ text-align:center;padding:30px; color:#b7c9ba;background:#102b20; border-radius:12px; } .player{ position:fixed;bottom:0;left:0;right:0; background:#092318; border-top:2px solid #d9b65b; padding:12px;z-index:10; box-shadow:0 -5px 20px #0008; } .player-inner{ max-width:850px;margin:auto; display:flex;align-items:center;gap:10px; } .player-info{flex:1;min-width:0} .player-info h3{ color:#f0d58c;font-size:12px; overflow:hidden;text-overflow:ellipsis;white-space:nowrap; } .player-info p{color:#b7c9ba;font-size:10px} .controls{display:flex;align-items:center;gap:5px} .controls button{ background:transparent;border:0;color:white; font-size:20px;padding:5px; } .controls .main{ background:#d9b65b;color:#102317; border-radius:50%;width:38px;height:38px; } .progress{ max-width:850px;margin:8px auto 0; display:flex;gap:8px;align-items:center; font-size:10px;color:#b7c9ba; } .progress input{flex:1;accent-color:#d9b65b} audio{display:none} footer{text-align:center;padding:25px;color:#b7c9ba;font-size:11px} @media(max-width:480px){ .categories{grid-template-columns:repeat(2,1fr)} .reciters{grid-template-columns:repeat(2,1fr)} .song button{padding:8px} }
 </style>
 </head>
 <body>
@@ -21,28 +21,25 @@
 </div>
 
 <div class="container">
-  <input id="search" class="search" type="search" placeholder="نعت یا نعت خواں تلاش کریں..." oninput="render()">
+  <div id="homeSections">
+    <h2 class="title">🌙 اسلامی کلام</h2>
+    <div class="categories">
+      <button class="category active" onclick="setType('All', this)"><span>🌙</span><small>تمام</small></button>
+      <button class="category" onclick="setType('Naat', this)"><span>🕌</span><small>نعت شریف</small></button>
+      <button class="category" onclick="setType('Hamd', this)"><span>🤲</span><small>حمد</small></button>
+      <button class="category" onclick="setType('Durood', this)"><span>📿</span><small>درود</small></button>
+      <button class="category" onclick="setType('Manqabat', this)"><span>🌹</span><small>منقبت</small></button>
+    </div>
 
-  <h2 class="title">🌙 اسلامی کلام</h2>
-  <div class="categories">
-    <button class="category active" onclick="setType('All', this)"><span>🌙</span><small>تمام</small></button>
-    <button class="category" onclick="setType('Naat', this)"><span>🕌</span><small>نعت شریف</small></button>
-    <button class="category" onclick="setType('Hamd', this)"><span>🤲</span><small>حمد</small></button>
-    <button class="category" onclick="setType('Durood', this)"><span>📿</span><small>درود</small></button>
-    <button class="category" onclick="setType('Manqabat', this)"><span>🌹</span><small>منقبت</small></button>
-    <button class="category" onclick="setType('حافظ طاہر قادری', this)"><span>🎙️</span><small>حافظ طاہر قادری</small></button>
-    <button class="category" onclick="setType('محمد حسن رضا قادری', this)"><span>🎙️</span><small>محمد حسن رضا قادری</small></button>
-    <button class="category" onclick="setType('ساحل رضا قادری', this)"><span>🎙️</span><small>ساحل رضا قادری</small></button>
-    <button class="category" onclick="setType('محمد ذوہیب اشرفی', this)"><span>🎙️</span><small>محمد ذوہیب اشرفی</small></button>
-    <button class="category" onclick="setType('قاری شاہد محمود قادری', this)"><span>🎙️</span><small>قاری شاہد محمود قادری</small></button>
-    <button class="category" onclick="setType('ریحان روفی', this)"><span>🎙️</span><small>ریحان روفی</small></button>
-    <button class="category" onclick="setType('اویس رضا قادری', this)"><span>🎙️</span><small>اویس رضا قادری</small></button>
-    <button class="category" onclick="setType('غلام مصطفیٰ قادری', this)"><span>🎙️</span><small>غلام مصطفیٰ قادری</small></button>
-    <button class="category" onclick="setType('ارحم قادری', this)"><span>🎙️</span><small>ارحم قادری</small></button>
+    <h2 class="title">🎙️ مشہور نعت خواں</h2>
+    <div id="reciters" class="reciters"></div>
   </div>
 
-  <h2 class="title">🎙️ مشہور نعت خواں</h2>
-  <div id="reciters" class="reciters"></div>
+  <div id="reciterBackBar" style="display:none;margin:15px 0;">
+    <button onclick="backToHome()" style="background:#d9b65b;color:#102317;border:0;border-radius:20px;padding:9px 15px;font-weight:bold;cursor:pointer;">← واپس</button>
+  </div>
+
+  <input id="search" class="search" type="search" placeholder="نعت یا نعت خواں تلاش کریں..." oninput="render()">
 
   <h2 id="listTitle" class="title">✨ تمام نعتیں</h2>
   <div id="list" class="list"></div>
@@ -50,7 +47,9 @@
 
 <footer>
   HAMARA PYARA ISLAM ❤️<br>
-  اللہ تعالیٰ ہم سب کو دین کی خدمت کی توفیق عطا فرمائے۔ آمین
+  اللہ تعالیٰ ہم سب کو دین کی خدمت کی توفیق عطا فرمائے۔ آمین<br><br>
+  <a href="https://wa.me/923001234567" target="_blank" style="color:#f0d58c;text-decoration:none;font-weight:bold;">WhatsApp: +92 300 1234567</a><br>
+  <span style="display:block;margin-top:6px;">Developed by UBAIDULLAH</span>
 </footer>
 
 <div class="player">
@@ -299,188 +298,19 @@ const naats=[
   {id:200,title:"علی مولا علی دم دم",artist:"ریحان روفی",type:"Manqabat",url:""},
   {id:201,title:"یا غوث اعظم نور ہدیٰ",artist:"ارحم قادری",type:"Manqabat",url:""}
 ];
-
-const reciterData = [
-  { name: "حافظ طاہر قادری", img: "tahir-qadri.jpg" },
-  { name: "محمد حسن رضا قادری", img: "hassan-raza.jpg" },
-  { name: "ساحل رضا قادری", img: "sahil-raza.jpg" },
-  { name: "محمد ذوہیب اشرفی", img: "zohaib-ashrafi.jpg" },
-  { name: "قاری شاہد محمود قادری", img: "shahid-mahmood.jpg" },
-  { name: "ریحان روفی", img: "rehan-roufi.jpg" },
-  { name: "اویس رضا قادری", img: "owais-qadri.jpg" },
-  { name: "غلام مصطفیٰ قادری", img: "ghulam-mustafa.jpg" },
-  { name: "ارحم قادری", img: "arham-qadri.jpg" }
+const reciters=[
+  "حافظ طاہر قادری",
+  "محمد حسن رضا قادری",
+  "ساحل رضا قادری",
+  "محمد ذوہیب اشرفی",
+  "قاری شاہد محمود قادری",
+  "ریحان روفی",
+  "اویس رضا قادری",
+  "غلام مصطفیٰ قادری",
+  "ارحم قادری"
 ];
-
-const reciters = reciterData.map(r => r.name);
 const fixedTypes=["All","Naat","Hamd","Durood","Manqabat"];
-let favorites=JSON.parse(localStorage.getItem("hpFavorites")||"[]");
-let type="All";
-let current=-1;
-let favoriteMode=false;
-let activeList=naats;
-let baseTitle="✨ تمام نعتیں";
-const audio=document.getElementById("audio");
-
-function card(n){
-  let i=naats.indexOf(n);
-  let isPlaying=current===i?"playing":"";
-  return `
-  <div class="song ${isPlaying}">
-    <div class="cover">${current===i?"🔊":"🎵"}</div>
-    <div class="info">
-      <h3>${n.title}</h3>
-      <p>${n.artist} • ${n.type}</p>
-    </div>
-    <button class="play" onclick="playSong(${i})">▶</button>
-    <button onclick="downloadSong(${i})" title="Download">📥</button>
-    <button onclick="shareSong(${i})" title="Share">🔗</button>
-    <button class="fav" onclick="favorite(${n.id})">${favorites.includes(n.id)?"❤️":"♡"}</button>
-  </div>`;
-}
-
-function render(){
-  let q=document.getElementById("search").value.toLowerCase();
-  let data=naats.filter(n=>
-    (type==="All"||(fixedTypes.includes(type)?n.type===type:n.artist===type))&&
-    (n.title+" "+n.artist).toLowerCase().includes(q)&&
-    (!favoriteMode||favorites.includes(n.id))
-  );
-  activeList=data;
-  document.getElementById("listTitle").textContent=`${baseTitle} (${data.length})`;
-  document.getElementById("list").innerHTML=
-    data.map(card).join("")|| '<div class="empty">کوئی نعت نہیں ملی۔</div>';
-}
-
-function renderReciters(){
-  document.getElementById("reciters").innerHTML=
-    reciterData.map(r=>`
-    <div class="reciter" onclick="chooseReciter('${r.name}')">
-      <div class="pic"><img src="images/${r.img}" alt="${r.name}" onerror="this.style.display='none'"></div>
-      <h3>${r.name}</h3>
-      <small>نعتیں سنیں</small>
-    </div>`).join("");
-}
-
-function chooseReciter(name){
-  type=name;
-  favoriteMode=false;
-  document.getElementById("search").value="";
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  baseTitle=name+" کی نعتیں";
-  render();
-  document.getElementById("listTitle").scrollIntoView({behavior:"smooth"});
-}
-
-function setType(t,btn){
-  type=t;
-  favoriteMode=false;
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
-  baseTitle= t==="All"?"✨ تمام نعتیں":t==="Naat"?"🕌 نعت شریف":t==="Hamd"?"🤲 حمد":t==="Durood"?"📿 درود شریف":t==="Manqabat"?"🌹 منقبت":"🎙️ "+t+" کی نعتیں";
-  render();
-}
-
-function favorite(id){
-  favorites.includes(id)
-    ?favorites=favorites.filter(x=>x!==id)
-    :favorites.push(id);
-  localStorage.setItem("hpFavorites",JSON.stringify(favorites));
-  render();
-}
-
-function showFavorites(){
-  type="All";
-  favoriteMode=true;
-  document.getElementById("search").value="";
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  baseTitle="❤️ پسندیدہ نعتیں";
-  render();
-  document.getElementById("listTitle").scrollIntoView({behavior:"smooth"});
-}
-
-function playSong(i){
-  if(i<0||i>=naats.length)return;
-  let n=naats[i];
-  if(!n.url){
-    alert("اس نعت کی آڈیو ابھی شامل نہیں کی گئی۔");
-    return;
-  }
-  current=i;
-  audio.src=n.url;
-  document.getElementById("songTitle").textContent=n.title;
-  document.getElementById("songArtist").textContent=n.artist;
-  audio.play();
-  render();
-}
-
-function downloadSong(i){
-  let n=naats[i];
-  if(!n.url){
-    alert("ڈاؤن لوڈ کے لیے اس نعت کی آڈیو فائل ابھی شامل نہیں کی گئی۔");
-    return;
-  }
-  let a=document.createElement("a");
-  a.href=n.url;
-  a.download=n.title+".mp3";
-  a.click();
-}
-
-function shareSong(i){
-  let n=naats[i];
-  let text=`🕌 HAMARA PYARA ISLAM\n🎵 ${n.title} - ${n.artist}\n${window.location.href}`;
-  if(navigator.share){
-    navigator.share({title:n.title,text:text,url:window.location.href});
-  }else{
-    navigator.clipboard.writeText(text);
-    alert("نعت کا لنک کاپی ہو گیا ہے، اب آپ شیئر کر سکتے ہیں!");
-  }
-}
-
-function togglePlay(){
-  if(!audio.src){
-    alert("پہلے کوئی نعت منتخب کریں۔");return;
-  }
-  if(audio.paused)audio.play();
-  else audio.pause();
-}
-
-function next(){
-  if(current<0||!activeList.length)return;
-  let idx=activeList.findIndex(n=>naats.indexOf(n)===current);
-  let nextSong=activeList[(idx+1)%activeList.length];
-  playSong(naats.indexOf(nextSong));
-}
-
-function previous(){
-  if(current<0||!activeList.length)return;
-  let idx=activeList.findIndex(n=>naats.indexOf(n)===current);
-  let prevSong=activeList[(idx-1+activeList.length)%activeList.length];
-  playSong(naats.indexOf(prevSong));
-}
-
-audio.onended=next;
-audio.onplay=()=>document.getElementById("playBtn").textContent="Ⅱ";
-audio.onpause=()=>document.getElementById("playBtn").textContent="▶";
-
-function time(s){
-  if(!isFinite(s))return "0:00";
-  return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-}
-
-audio.ontimeupdate=()=>{
-  document.getElementById("current").textContent=time(audio.currentTime);
-  document.getElementById("duration").textContent=time(audio.duration);
-  document.getElementById("seek").value=
-    audio.duration?audio.currentTime/audio.duration*100:0;
-};
-
-document.getElementById("seek").oninput=e=>{
-  if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
-};
-
-renderReciters();
-render();
+let favorites=JSON.parse(localStorage.getItem("hpFavorites")||"[]"); let type="All"; let current=-1; let favoriteMode=false; let selectedReciter=""; let separateView=false; const audio=document.getElementById("audio"); function card(n){ let i=naats.indexOf(n); return ` <div class="song"> <div class="cover">🎵</div> <div class="info"> <h3>${n.title}</h3> <p>${n.artist} • ${n.type}</p> </div> <button class="play" onclick="playSong(${i})">▶</button> <button class="fav" onclick="favorite(${n.id})"> ${favorites.includes(n.id)?"❤️":"♡"} </button> </div>`; } function render(){ let q=document.getElementById("search").value.toLowerCase(); let data=naats.filter(n=> (selectedReciter ? n.artist===selectedReciter : (type==="All"||(fixedTypes.includes(type)?n.type===type:n.artist===type)))&& (n.title+" "+n.artist).toLowerCase().includes(q)&& (!favoriteMode||favorites.includes(n.id)) ); document.getElementById("list").innerHTML= data.map(card).join("")|| '<div class="empty">کوئی نعت نہیں ملی۔</div>'; } function renderReciters(){ document.getElementById("reciters").innerHTML= reciters.map(name=>` <div class="reciter" onclick="chooseReciter('${name}')"> <div class="pic">🎙️</div> <h3>${name}</h3> <small>نعتیں سنیں</small> </div>`).join(""); } function chooseReciter(name){ selectedReciter=name; separateView=true; type="All"; favoriteMode=false; document.getElementById("search").value=""; document.getElementById("homeSections").style.display="none"; document.getElementById("reciterBackBar").style.display="block"; document.getElementById("listTitle").textContent=name+" کی نعتیں"; render(); window.scrollTo({top:0,behavior:"smooth"}); } function backToHome(){ selectedReciter=""; separateView=false; type="All"; favoriteMode=false; document.getElementById("search").value=""; document.querySelectorAll(".category").forEach((b,idx)=>b.classList.toggle("active",idx===0)); document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; document.getElementById("listTitle").textContent="✨ تمام نعتیں"; render(); } function setType(t,btn){ selectedReciter=""; favoriteMode=false; document.getElementById("search").value=""; document.querySelectorAll(".category").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); document.getElementById("listTitle").textContent= t==="All"?"تمام نعتیں":t==="Naat"?"نعت شریف":t==="Hamd"?"حمد":t==="Durood"?"درود شریف":t==="Manqabat"?"منقبت":t+" کی نعتیں"; if(t==="All"){ separateView=false; document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; }else{ separateView=true; document.getElementById("homeSections").style.display="none"; document.getElementById("reciterBackBar").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); } type=t; render(); } function favorite(id){ favorites.includes(id) ?favorites=favorites.filter(x=>x!==id) :favorites.push(id); localStorage.setItem("hpFavorites",JSON.stringify(favorites)); render(); } function showFavorites(){ selectedReciter=""; separateView=false; document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; type="All";favoriteMode=true; document.getElementById("search").value=""; document.getElementById("listTitle").textContent="❤️ پسندیدہ نعتیں"; render(); document.getElementById("listTitle").scrollIntoView({behavior:"smooth"}); } function playSong(i){ if(i<0||i>=naats.length)return; let n=naats[i]; if(!n.url){ alert("اس نعت کی آڈیو ابھی شامل نہیں کی گئی۔"); return; } current=i; audio.src=n.url; document.getElementById("songTitle").textContent=n.title; document.getElementById("songArtist").textContent=n.artist; audio.play(); } function togglePlay(){ if(!audio.src){ alert("پہلے کوئی نعت منتخب کریں۔");return; } if(audio.paused)audio.play(); else audio.pause(); } function next(){ if(current>=0)playSong((current+1)%naats.length); } function previous(){ if(current>=0)playSong((current-1+naats.length)%naats.length); } audio.onended=next; audio.onplay=()=>document.getElementById("playBtn").textContent="Ⅱ"; audio.onpause=()=>document.getElementById("playBtn").textContent="▶"; function time(s){ if(!isFinite(s))return "0:00"; return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"); } audio.ontimeupdate=()=>{ document.getElementById("current").textContent=time(audio.currentTime); document.getElementById("duration").textContent=time(audio.duration); document.getElementById("seek").value= audio.duration?audio.currentTime/audio.duration*100:0; }; document.getElementById("seek").oninput=e=>{ if(audio.duration)audio.currentTime=e.target.value/100*audio.duration; }; renderReciters(); render();
 </script>
 </body>
 </html>

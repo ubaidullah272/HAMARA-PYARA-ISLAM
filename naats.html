@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMARA PYARA ISLAM | Naats</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#061810;color:white;font-family:Arial,sans-serif;padding-bottom:205px;position:relative;min-height:100vh;isolation:isolate;}
+body::before{content:"";position:fixed;inset:0;background:url("naat-background.jpg") center center/cover no-repeat;z-index:-2;}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,25,18,.48),rgba(2,25,18,.76));z-index:-1;pointer-events:none;} header{background:linear-gradient(135deg,rgba(22,74,48,.94),rgba(6,23,14,.94));padding:25px 15px;text-align:center;border-bottom:2px solid #d9b65b;backdrop-filter:blur(5px);} header h1{color:#f0d58c;font-size:25px} header p{color:#c7d7c9;margin-top:8px;font-size:12px} .topbar{display:flex;justify-content:space-between;align-items:center;padding:13px;background:rgba(12,41,28,.94);position:sticky;top:0;z-index:5;border-bottom:1px solid #315a3c;backdrop-filter:blur(8px);} .topbar button{ background:#d9b65b;color:#102317; border:0;border-radius:20px; padding:9px 15px;font-weight:bold; } .container{max-width:950px;margin:auto;padding:16px} .search{ width:100%;padding:14px; border-radius:12px;border:1px solid #d9b65b; background:#102b20;color:white; outline:none;margin:15px 0; } .title{ color:#f0d58c;font-size:19px; margin:20px 0 13px; } .categories{ display:grid;grid-template-columns:repeat(4,1fr); gap:9px; } .category{ padding:14px 5px;background:#103523; border:1px solid #315b3e; color:white;border-radius:12px; } .category.active{background:#d9b65b;color:#102317} .category span{display:block;font-size:24px;margin-bottom:6px} .category small{font-size:11px} .reciters{ display:grid;grid-template-columns:repeat(3,1fr); gap:10px; } .reciter{background:rgba(16,43,32,.91);border:1px solid #315b3e;border-radius:13px;padding:13px 5px;text-align:center;cursor:pointer;backdrop-filter:blur(5px);} .reciter .pic{ width:55px;height:55px;margin:auto auto 9px; border-radius:50%;display:grid;place-items:center; background:linear-gradient(135deg,#d9b65b,#22543a); font-size:26px; } .reciter h3{font-size:12px;color:#f0d58c} .reciter small{font-size:10px;color:#b7c9ba} .list{display:grid;gap:10px} .song{display:flex;align-items:center;gap:10px;background:rgba(8,35,24,.91);padding:12px;border:1px solid #b99a4c88;border-radius:13px;backdrop-filter:blur(6px);box-shadow:0 5px 18px #0005;} .cover{ width:48px;height:48px;flex-shrink:0; background:linear-gradient(135deg,#d9b65b,#185337); border-radius:10px;display:grid; place-items:center;font-size:23px; } .info{flex:1;min-width:0} .info h3{font-size:13px;color:#f0d58c} .info p{font-size:10px;color:#b7c9ba;margin-top:5px} .song button{ border:0;border-radius:9px; padding:9px;background:#1c4930; color:white; } .song .play{background:#d9b65b;color:#102317} .song .fav{color:#ff8598} .empty{text-align:center;padding:30px;color:#f0d58c;background:rgba(16,43,32,.92);border:1px solid #d9b65b66;border-radius:12px;} footer{text-align:center;padding:25px;color:#e0e8df;font-size:11px;text-shadow:0 2px 5px #000;}
+/* Fixed YouTube audio/video player */
+.player-dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(4,25,17,.97);border-top:2px solid #d9b65b;box-shadow:0 -8px 28px #0009;padding:10px 12px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);}
+.player-inner{max-width:950px;margin:auto;display:flex;align-items:center;gap:12px;}
+.player-video{width:150px;flex:0 0 150px;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden;border:1px solid #b99a4c;}
+.player-video iframe{width:100%;height:100%;border:0;display:block;}
+.player-meta{flex:1;min-width:0;}
+.player-meta strong{display:block;color:#f0d58c;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.player-meta span{display:block;color:#c7d7c9;font-size:11px;margin-top:5px;}
+.player-actions{display:flex;gap:6px;align-items:center;}
+.player-actions button{border:1px solid #d9b65b;background:#17452f;color:#fff;border-radius:9px;padding:9px 11px;font-size:17px;cursor:pointer;}
+.player-actions .close-player{background:#542b25;border-color:#9b5a4b;}
+@media(max-width:480px){.categories{grid-template-columns:repeat(2,1fr)}.reciters{grid-template-columns:repeat(2,1fr)}.song button{padding:8px}.player-inner{gap:8px}.player-video{width:112px;flex-basis:112px}.player-meta strong{font-size:11px}.player-meta span{font-size:10px}.player-actions{gap:4px}.player-actions button{padding:8px;font-size:15px}}
+@media(max-width:350px){.player-video{width:92px;flex-basis:92px}.player-actions button{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🕌 HAMARA PYARA ISLAM</h1>
+  <p>نعتیں • حمد • درود شریف • منقبت</p>
+</header>
+
+<div class="topbar">
+  <button onclick="setType('All', document.querySelector('.category'))">🏠 Home</button>
+  <button onclick="showFavorites()">❤️ Favorites</button>
+</div>
+
+<div class="container">
+  <div id="homeSections">
+    <h2 class="title">🌙 اسلامی کلام</h2>
+    <div class="categories">
+      <button class="category active" onclick="setType('All', this)"><span>🌙</span><small>تمام</small></button>
+      <button class="category" onclick="setType('Naat', this)"><span>🕌</span><small>نعت شریف</small></button>
+      <button class="category" onclick="setType('Hamd', this)"><span>🤲</span><small>حمد</small></button>
+      <button class="category" onclick="setType('Durood', this)"><span>📿</span><small>درود</small></button>
+      <button class="category" onclick="setType('Manqabat', this)"><span>🌹</span><small>منقبت</small></button>
+    </div>
+
+    <h2 class="title">🎙️ مشہور نعت خواں</h2>
+    <div id="reciters" class="reciters"></div>
+  </div>
+
+  <div id="reciterBackBar" style="display:none;margin:15px 0;">
+    <button onclick="backToHome()" style="background:#d9b65b;color:#102317;border:0;border-radius:20px;padding:9px 15px;font-weight:bold;cursor:pointer;">← واپس</button>
+  </div>
+
+  <input id="search" class="search" type="search" placeholder="نعت یا نعت خواں تلاش کریں..." oninput="render()">
+
+  <h2 id="listTitle" class="title">✨ تمام نعتیں</h2>
+  <div id="list" class="list"></div>
+</div>
+
+<footer>
+  HAMARA PYARA ISLAM ❤️<br>
+  اللہ تعالیٰ ہم سب کو دین کی خدمت کی توفیق عطا فرمائے۔ آمین<br><br>
+  <a href="https://wa.me/923702866763" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="display:inline-flex;align-items:center;gap:6px;color:#f0d58c;text-decoration:none;font-weight:bold;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.54 2 2.08 6.46 2.08 11.96c0 1.76.46 3.48 1.34 5L2 22l5.18-1.36a9.92 9.92 0 0 0 4.86 1.24h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.9 9.9 0 0 0 12.04 2Zm5.82 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.12.66-.07.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.78.84 2.08.99.3.15.5.22.58.35.08.13.08.74-.16 1.42Z"/></svg>
+    <span>Developed by UBAIDULLAH</span>
+  </a>
+</footer>
+
+
+<div class="player-dock" id="playerDock" aria-label="Naat player">
+  <div class="player-inner">
+    <div class="player-video" id="playerVideo"><div style="height:100%;display:grid;place-items:center;color:#f0d58c;font-size:25px;">🎧</div></div>
+    <div class="player-meta"><strong id="playerTitle">اپنی پسند کی نعت چلائیں</strong><span id="playerArtist">HAMARA PYARA ISLAM</span></div>
+    <div class="player-actions">
+      <button type="button" onclick="previousSong()" aria-label="Previous">⏮</button>
+      <button type="button" onclick="nextSong()" aria-label="Next">⏭</button>
+      <button type="button" class="close-player" onclick="closeSongPlayer()" aria-label="Close player">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const naats=[
+  // حافظ طاہر قادری (20)
+  {id:1,title:"میری بات بن گئی ہے",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=9gAIekpC1Kg"},
+  {id:2,title:"سہارا چاہیے سرکار",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=kQEY59WiMqY"},
+  {id:3,title:"درود تاج",artist:"حافظ طاہر قادری",type:"Durood",url:"http://www.youtube.com/watch?v=wSLrNLmuyM0"},
+  {id:4,title:"اللہ ہو کی ضربوں سے",artist:"حافظ طاہر قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=WHXtL07Yh4M"},
+  {id:5,title:"فاصلوں کو تکلف ہے ہم سے",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=2A7-2JB-z64"},
+  {id:6,title:"کرم سرکار کرتے ہیں",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=D87V-6Ak_Ac"},
+  {id:7,title:"میرے سرکار",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=2icso4OyS80"},
+  {id:8,title:"میرے مصطفیٰ آخری نبی",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=roFm753MTwY"},
+  {id:9,title:"میں کعبے کو دیکھوں گا",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=2icso4OyS80"},
+  {id:10,title:"وہ شہر محبت",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=9gAIekpC1Kg"},
+  {id:11,title:"میرا دل اور میری جان",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=kQEY59WiMqY"},
+  {id:12,title:"نبی کا ذکر",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=D87V-6Ak_Ac"},
+  {id:13,title:"درود پاک",artist:"حافظ طاہر قادری",type:"Durood",url:"http://www.youtube.com/watch?v=wSLrNLmuyM0"},
+  {id:14,title:"خدا کی عظمتیں",artist:"حافظ طاہر قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=WHXtL07Yh4M"},
+  {id:15,title:"چمک تجھ سے پاتے ہیں",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=2A7-2JB-z64"},
+  {id:16,title:"مدینے مجھ کو بلا لیں",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=roFm753MTwY"},
+  {id:17,title:"مدینے کو جائیں",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=kQEY59WiMqY"},
+  {id:18,title:"ماں کی دعا جنت کی ہوا",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=9gAIekpC1Kg"},
+  {id:19,title:"مولا علی مولا",artist:"حافظ طاہر قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=roFm753MTwY"},
+  {id:20,title:"تاجدار حرم اے شہنشاہ دیں",artist:"حافظ طاہر قادری",type:"Naat",url:"http://www.youtube.com/watch?v=2A7-2JB-z64"},
+
+  // محمد حسن رضا قادری (20)
+  {id:21,title:"تیرے قدموں میں",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=BaPTR0SSXZo"},
+  {id:22,title:"سہارا چاہیے سرکار",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Mu2hSBZ6EZg"},
+  {id:23,title:"یا نبی سلام علیک",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=BaPTR0SSXZo"},
+  {id:24,title:"یا رسول اللہ",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Mu2hSBZ6EZg"},
+  {id:25,title:"سب سے اعلیٰ و اعلیٰ ہمارا نبی",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=qi27Jxst_24"},
+  {id:26,title:"مجھے طیبہ بلا لو",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=BaPTR0SSXZo"},
+  {id:27,title:"کرم مانگتا ہوں",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=_5oHegJWJZY"},
+  {id:28,title:"درود شریف",artist:"محمد حسن رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=_J9kHSPPPM8"},
+  {id:29,title:"اللہ ہو اللہ",artist:"محمد حسن رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=MjftWspNfMI"},
+  {id:30,title:"میرے آقا نگاہ کرم ہو",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Mu2hSBZ6EZg"},
+  {id:31,title:"شہنشاہ مدینہ",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=qi27Jxst_24"},
+  {id:32,title:"طیبہ کے والی",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=BaPTR0SSXZo"},
+  {id:33,title:"مدینے کی گلیاں",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Mu2hSBZ6EZg"},
+  {id:34,title:"نعت رسول مقبول",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=_5oHegJWJZY"},
+  {id:35,title:"رب کا شکر ادا کر",artist:"محمد حسن رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=thyxs5N5uZo"},
+  {id:36,title:"صلی اللہ علیہ وسلم",artist:"محمد حسن رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=_J9kHSPPPM8"},
+  {id:37,title:"مولا علی کا کرم",artist:"محمد حسن رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=Re8GC0UguuY"},
+  {id:38,title:"غوث اعظم دستگیر",artist:"محمد حسن رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=Re8GC0UguuY"},
+  {id:39,title:"سوہنا نبی آیا",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=qi27Jxst_24"},
+  {id:40,title:"بلا لو مدینے",artist:"محمد حسن رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=BaPTR0SSXZo"},
+
+  // ساحل رضا قادری (20)
+  {id:41,title:"پتہ پتہ بوٹا بوٹا",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=n3_fScxINw4"},
+  {id:42,title:"الفت رسول کی",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=MhNvm0mjAJg"},
+  {id:43,title:"میلاد ہو رہا ہے",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=MhNvm0mjAJg"},
+  {id:44,title:"سرکار بلائیں گے",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=n3_fScxINw4"},
+  {id:45,title:"یا نبی نظر کرم",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eKWHIsk7UTA"},
+  {id:46,title:"مدینے کی یاد آئی",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=n3_fScxINw4"},
+  {id:47,title:"تاجدار ختم نبوت",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=bqXo0XGyLwY"},
+  {id:48,title:"اللہ رب العالمین",artist:"ساحل رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=adF878BnaaE"},
+  {id:49,title:"درود سلام نبی پر",artist:"ساحل رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=QDzWI4jfRns"},
+  {id:50,title:"مولا علی مشکل کشا",artist:"ساحل رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=adF878BnaaE"},
+  {id:51,title:"جشن میلاد النبی",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=MhNvm0mjAJg"},
+  {id:52,title:"نور والا آیا ہے",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eKWHIsk7UTA"},
+  {id:53,title:"رحمت للعالمین",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=bqXo0XGyLwY"},
+  {id:54,title:"در در مدینے کا",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=n3_fScxINw4"},
+  {id:55,title:"سچے نبی کی شان",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eKWHIsk7UTA"},
+  {id:56,title:"میرا دل مدینے میں",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=n3_fScxINw4"},
+  {id:57,title:"بخشش کا وسیلہ",artist:"ساحل رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=bqXo0XGyLwY"},
+  {id:58,title:"حمد باری تعالیٰ",artist:"ساحل رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=adF878BnaaE"},
+  {id:59,title:"صلی علیٰ نبینا",artist:"ساحل رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=QDzWI4jfRns"},
+  {id:60,title:"پیر میرا غوث اعظم",artist:"ساحل رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=MhNvm0mjAJg"},
+
+  // محمد ذوہیب اشرفی (20)
+  {id:61,title:"وہ شہر محبت",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:62,title:"ہو کرم سرکار اب تو",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:63,title:"آقا کا کرم",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:64,title:"مدینے کا سفر",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:65,title:"یا سید المرسلین",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:66,title:"سبز گنبد کا نظارہ",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:67,title:"اللہ کی حمد",artist:"محمد ذوہیب اشرفی",type:"Hamd",url:"http://www.youtube.com/watch?v=ICcL1uZoH-8"},
+  {id:68,title:"درود مصطفیٰ",artist:"محمد ذوہیب اشرفی",type:"Durood",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:69,title:"منقبت خواجہ غریب نواز",artist:"محمد ذوہیب اشرفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=lm6w7Nequ28"},
+  {id:70,title:"میری زندگی کا سہارا",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:71,title:"کرم ہو جائے مولا",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=ICcL1uZoH-8"},
+  {id:72,title:"نبی پاک کی محبت",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:73,title:"شہر طیبہ کی ہوا",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:74,title:"دربار نبوی",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:75,title:"یا رب العباد",artist:"محمد ذوہیب اشرفی",type:"Hamd",url:"http://www.youtube.com/watch?v=ICcL1uZoH-8"},
+  {id:76,title:"درود خیر الانام",artist:"محمد ذوہیب اشرفی",type:"Durood",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+  {id:77,title:"شیر خدا علی مرتضیٰ",artist:"محمد ذوہیب اشرفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=lm6w7Nequ28"},
+  {id:78,title:"آمنہ کا لال آیا",artist:"محمد ذوہیب اشرفی",type:"Naat",url:"http://www.youtube.com/watch?v=MJATjVDBfbk"},
+  {id:79,title:"سجدہ شکر رب کا",artist:"محمد ذوہیب اشرفی",type:"Hamd",url:"http://www.youtube.com/watch?v=ICcL1uZoH-8"},
+  {id:80,title:"لب پہ درود و سلام",artist:"محمد ذوہیب اشرفی",type:"Durood",url:"http://www.youtube.com/watch?v=qKJPWf5GC_8"},
+
+  // قاری شاہد محمود قادری (20)
+  {id:81,title:"ان کا منگتا ہوں",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=GMHX3QCNUow"},
+  {id:82,title:"ماں دی شان (ماواں لبھدیاں نئیں)",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=6l38YbP80k8"},
+  {id:83,title:"اللہ ہو اللہ",artist:"قاری شاہد محمود قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=ncogrbIPzsg"},
+  {id:84,title:"سوہنا آ گیا",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Rps3XZzZbAM"},
+  {id:85,title:"حبیبی یا رسول اللہ",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=c1ZEQL3K3eQ"},
+  {id:86,title:"یا رسول اللہ یا حبیب اللہ",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eJ9piwJ2u38"},
+  {id:87,title:"جشن سوہنے دے منائے تے",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=6l38YbP80k8"},
+  {id:88,title:"سانوں سدھ لو مدینے سرکار",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Dhq9H-ZnUr4"},
+  {id:89,title:"مرحبا یا مصطفیٰ",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Rps3XZzZbAM"},
+  {id:90,title:"ہر شے خدا نے بنائی ہے",artist:"قاری شاہد محمود قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=ncogrbIPzsg"},
+  {id:91,title:"توں کریم ہے کر دے",artist:"قاری شاہد محمود قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=Dhq9H-ZnUr4"},
+  {id:92,title:"پوچھتے کیا ہو مدینے سے میں",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eJ9piwJ2u38"},
+  {id:93,title:"لاجپال عربی لاجپال مدنی",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=eJ9piwJ2u38"},
+  {id:94,title:"نعرہ غوث میراں دا",artist:"قاری شاہد محمود قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=su7_ZtbjaE4"},
+  {id:95,title:"ربا اینہاں اکھیاں نوں",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=c1ZEQL3K3eQ"},
+  {id:96,title:"میرے سر پہ میرے نبی کی رحمت",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=GMHX3QCNUow"},
+  {id:97,title:"سانوں اپنے کول بلا لے",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=6l38YbP80k8"},
+  {id:98,title:"اچیاں نے شاناں",artist:"قاری شاہد محمود قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Rps3XZzZbAM"},
+  {id:99,title:"میں صدقے میراں توں",artist:"قاری شاہد محمود قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=su7_ZtbjaE4"},
+  {id:100,title:"درود نبی پر سلام",artist:"قاری شاہد محمود قادری",type:"Durood",url:"http://www.youtube.com/watch?v=su7_ZtbjaE4"},
+
+  // ریحان روفی (20)
+  {id:101,title:"درود اہلبیت",artist:"ریحان روفی",type:"Durood",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:102,title:"جے بلاوا آوے سرکار دا",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=9fR88lUD4D8"},
+  {id:103,title:"شہنشاہ کونین",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:104,title:"طیبہ کی گلیوں میں",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=9fR88lUD4D8"},
+  {id:105,title:"اللہ کی رحمت",artist:"ریحان روفی",type:"Hamd",url:"http://www.youtube.com/watch?v=D2HfZSjzDlg"},
+  {id:106,title:"مدینے والا نبی",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=ab1jkpC0cKU"},
+  {id:107,title:"کرم کا سمندر",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=9fR88lUD4D8"},
+  {id:108,title:"مولا علی کی شان",artist:"ریحان روفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=Y-GTGsANcPw"},
+  {id:109,title:"درود پاک کا نذرانہ",artist:"ریحان روفی",type:"Durood",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:110,title:"تیرے نام سے روشن ہے جہاں",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=ab1jkpC0cKU"},
+  {id:111,title:"بلا لو اپنے در پر",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=9fR88lUD4D8"},
+  {id:112,title:"نعت سرور کونین",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:113,title:"حمد رب جلیل",artist:"ریحان روفی",type:"Hamd",url:"http://www.youtube.com/watch?v=D2HfZSjzDlg"},
+  {id:114,title:"صلی اللہ علی محمد",artist:"ریحان روفی",type:"Durood",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:115,title:"منقبت سیدنا حسین",artist:"ریحان روفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=Y-GTGsANcPw"},
+  {id:116,title:"یا نبی رحمت",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=ab1jkpC0cKU"},
+  {id:117,title:"مدینے کا راستہ",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=9fR88lUD4D8"},
+  {id:118,title:"آقا کی یاد",artist:"ریحان روفی",type:"Naat",url:"http://www.youtube.com/watch?v=d2F8udBNSeQ"},
+  {id:119,title:"رب کا کرم",artist:"ریحان روفی",type:"Hamd",url:"http://www.youtube.com/watch?v=D2HfZSjzDlg"},
+  {id:120,title:"سلام اے نبی",artist:"ریحان روفی",type:"Durood",url:"http://www.youtube.com/watch?v=ab1jkpC0cKU"},
+
+  // اویس رضا قادری (20)
+  {id:121,title:"محمد کا روضہ قریب آ رہا ہے",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xM35ah7cjxw"},
+  {id:122,title:"اللہ ہو اللہ",artist:"اویس رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=a47fcoesGjI"},
+  {id:123,title:"غم ہو گئے ہیں بے شمار آقا",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=33L0OWHjcKo"},
+  {id:124,title:"چمک تجھ سے پاتے ہیں",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Xe2edHVckt0"},
+  {id:125,title:"کعبے کے بدرالدجیٰ تم پہ کروڑوں درود",artist:"اویس رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=Xe2edHVckt0"},
+  {id:126,title:"کعبے کے در کے سامنے",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xeQ4FIlsiiw"},
+  {id:127,title:"کالیاں زلفاں والا",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=mfm9Mse1ZPQ"},
+  {id:128,title:"مدینے کی پاک گلیاں",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xeQ4FIlsiiw"},
+  {id:129,title:"مدنی مدینے والے",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xM35ah7cjxw"},
+  {id:130,title:"منگتے خالی ہاتھ نہ لوٹے",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=33L0OWHjcKo"},
+  {id:131,title:"مرحبا یا مصطفیٰ",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Xe2edHVckt0"},
+  {id:132,title:"میں مدینے چلا",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xM35ah7cjxw"},
+  {id:133,title:"میرا دل اور میری جان",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=33L0OWHjcKo"},
+  {id:134,title:"پھر مدینے کا بلاوا",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xeQ4FIlsiiw"},
+  {id:135,title:"تاج والے میں قربان",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=mfm9Mse1ZPQ"},
+  {id:136,title:"تو شمع رسالت ہے",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Xe2edHVckt0"},
+  {id:137,title:"یا رسول اللہ آ کر دیکھ لو",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=xM35ah7cjxw"},
+  {id:138,title:"یہ ارض و سما",artist:"اویس رضا قادری",type:"Naat",url:"http://www.youtube.com/watch?v=yXdNiOJKLZk"},
+  {id:139,title:"اللہ رب محمد",artist:"اویس رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=KCStf18W7oQ"},
+  {id:140,title:"مولا علی کا کرم",artist:"اویس رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=mfm9Mse1ZPQ"},
+
+  // غلام مصطفیٰ قادری (20)
+  {id:141,title:"کعبہ دکھا دے مولا",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:142,title:"چمک تجھ سے پاتے ہیں سب",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:143,title:"آقا آقا کہہ جا",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:144,title:"قربان زمانہ ہے",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:145,title:"دل دھڑکے جد میرا",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:146,title:"کرم خدایا",artist:"غلام مصطفیٰ قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:147,title:"نعت سنتا رہوں",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:148,title:"یہ میری تمنا ہے",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:149,title:"اب تو بس ایک ہی دھن ہے",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:150,title:"محمد ہمارے",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:151,title:"درود پاک",artist:"غلام مصطفیٰ قادری",type:"Durood",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:152,title:"ہو کرم سرکار",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:153,title:"میں غلام مصطفیٰ ہوں",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:154,title:"یا رسول اللہ تیرے",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:155,title:"نبی سوہنا",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:156,title:"جشن منواں آقا دا",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:157,title:"مرحبا یا مصطفیٰ",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:158,title:"یا اللہ میری جھولی بھر دے",artist:"غلام مصطفیٰ قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:159,title:"مصطفیٰ کا گھرانہ",artist:"غلام مصطفیٰ قادری",type:"Naat",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:160,title:"دم مست قلندر",artist:"غلام مصطفیٰ قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=wHY1pa8k33Q"},
+
+  // ارحم قادری (20)
+  {id:161,title:"نور والا آیا ہے",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=WxNfXgElRK8"},
+  {id:162,title:"سب سے اعلیٰ و اعلیٰ ہمارا نبی",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=01KzoBti2Dw"},
+  {id:163,title:"شہنشاہ مدینہ",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Va1grI5msoo"},
+  {id:164,title:"مدینے کی یاد",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=GPksKWA1HR4"},
+  {id:165,title:"اللہ کی حمد و ثنا",artist:"ارحم قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=7xfbccOqT4E"},
+  {id:166,title:"درود نبی پاک پر",artist:"ارحم قادری",type:"Durood",url:"http://www.youtube.com/watch?v=01KzoBti2Dw"},
+  {id:167,title:"کرم سرکار کا",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=WxNfXgElRK8"},
+  {id:168,title:"طیبہ کے والی",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Va1grI5msoo"},
+  {id:169,title:"مولا علی کا فیض",artist:"ارحم قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=GPksKWA1HR4"},
+  {id:170,title:"بلا لو مدینے سرکار",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=7xfbccOqT4E"},
+  {id:171,title:"آقا کا میلاد",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=WxNfXgElRK8"},
+  {id:172,title:"رحمت کا دروازہ",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=Va1grI5msoo"},
+  {id:173,title:"دل کی دھڑکن مدینہ",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=GPksKWA1HR4"},
+  {id:174,title:"یا نبی سلام علیک",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=01KzoBti2Dw"},
+  {id:175,title:"رب کا شکر",artist:"ارحم قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=7xfbccOqT4E"},
+  {id:176,title:"صلی اللہ علیہ وسلم",artist:"ارحم قادری",type:"Durood",url:"http://www.youtube.com/watch?v=01KzoBti2Dw"},
+  {id:177,title:"غوث اعظم کی شان",artist:"ارحم قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=Va1grI5msoo"},
+  {id:178,title:"سبز گنبد والا",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=WxNfXgElRK8"},
+  {id:179,title:"تیرے قدموں کی دھول",artist:"ارحم قادری",type:"Naat",url:"http://www.youtube.com/watch?v=GPksKWA1HR4"},
+  {id:180,title:"سلام رسول اللہ",artist:"ارحم قادری",type:"Durood",url:"http://www.youtube.com/watch?v=7xfbccOqT4E"},
+
+  // مزید مشہور حمد، درود اور منقبت
+  {id:181,title:"کوئی تو ہے جو نظام ہستی چلا رہا ہے",artist:"اویس رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=KCStf18W7oQ"},
+  {id:182,title:"میرا دل بدل دے",artist:"حافظ طاہر قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=WHXtL07Yh4M"},
+  {id:183,title:"وہی خدا ہے",artist:"غلام مصطفیٰ قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=vmJ4AMo_sXc"},
+  {id:184,title:"تیری حمد و ثنا مولا",artist:"محمد حسن رضا قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=MjftWspNfMI"},
+  {id:185,title:"یا الٰہی ہر جگہ تیری عطا کا ساتھ ہو",artist:"قاری شاہد محمود قادری",type:"Hamd",url:"http://www.youtube.com/watch?v=ncogrbIPzsg"},
+  {id:186,title:"الصلوٰۃ والسلام علیک یا رسول اللہ",artist:"اویس رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=Xe2edHVckt0"},
+  {id:187,title:"درود ابراہیمی",artist:"حافظ طاہر قادری",type:"Durood",url:"http://www.youtube.com/watch?v=wSLrNLmuyM0"},
+  {id:188,title:"درود غوثیہ",artist:"قاری شاہد محمود قادری",type:"Durood",url:"http://www.youtube.com/watch?v=su7_ZtbjaE4"},
+  {id:189,title:"درود تنجینا",artist:"غلام مصطفیٰ قادری",type:"Durood",url:"http://www.youtube.com/watch?v=DxfWXt47g04"},
+  {id:190,title:"درود شفاعت",artist:"محمد حسن رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=_J9kHSPPPM8"},
+  {id:191,title:"کعبہ کی رونق کعبہ کا منظر",artist:"اویس رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=Qwvq8OWHxRo"},
+  {id:192,title:"یا نبی سلام علیک یا رسول سلام علیک",artist:"ساحل رضا قادری",type:"Durood",url:"http://www.youtube.com/watch?v=QDzWI4jfRns"},
+  {id:193,title:"منقبت سیدہ فاطمہ الزہرا سلام اللہ علیہا",artist:"حافظ طاہر قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=roFm753MTwY"},
+  {id:194,title:"منقبت امام حسن و امام حسین",artist:"اویس رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=-m6l-A4VIxo"},
+  {id:195,title:"منقبت سیدنا ابوبکر صدیق",artist:"قاری شاہد محمود قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=su7_ZtbjaE4"},
+  {id:196,title:"منقبت سیدنا عمر فاروق",artist:"غلام مصطفیٰ قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=OTUgo8vb8Ek"},
+  {id:197,title:"منقبت سیدنا عثمان غنی",artist:"محمد حسن رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=Re8GC0UguuY"},
+  {id:198,title:"منقبت داتا گنج بخش علی ہجویری",artist:"ساحل رضا قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=adF878BnaaE"},
+  {id:199,title:"منقبت اعلیٰ حضرت امام احمد رضا",artist:"محمد ذوہیب اشرفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=lm6w7Nequ28"},
+  {id:200,title:"علی مولا علی دم دم",artist:"ریحان روفی",type:"Manqabat",url:"http://www.youtube.com/watch?v=Y-GTGsANcPw"},
+  {id:201,title:"یا غوث اعظم نور ہدیٰ",artist:"ارحم قادری",type:"Manqabat",url:"http://www.youtube.com/watch?v=WxNfXgElRK8"},
+  {id:202,title:"Ye Dil Teri Yadon Se",artist:"Syed Hassan Ullah Hussaini ft. Arham Qadri",type:"Naat",url:"http://www.youtube.com/watch?v=HjdE2ROo7GE"}
+];
+const reciters=[
+  "حافظ طاہر قادری",
+  "محمد حسن رضا قادری",
+  "ساحل رضا قادری",
+  "محمد ذوہیب اشرفی",
+  "قاری شاہد محمود قادری",
+  "ریحان روفی",
+  "اویس رضا قادری",
+  "غلام مصطفیٰ قادری",
+  "ارحم قادری"
+];
+const fixedTypes=["All","Naat","Hamd","Durood","Manqabat"];
+let favorites=JSON.parse(localStorage.getItem("hpFavorites")||"[]"); let type="All"; let favoriteMode=false; let selectedReciter=""; let separateView=false; function card(n){ let i=naats.indexOf(n); return ` <div class="song"> <div class="cover">🎬</div> <div class="info"> <h3>${n.title}</h3> <p>${n.artist} • ${n.type}</p> </div> <button class="play" onclick="playSong(${i})">▶</button> <button class="fav" onclick="favorite(${n.id})"> ${favorites.includes(n.id)?"❤️":"♡"} </button> </div>`; } function render(){ let q=document.getElementById("search").value.toLowerCase(); let data=naats.filter(n=> (selectedReciter ? n.artist===selectedReciter : (type==="All"||(fixedTypes.includes(type)?n.type===type:n.artist===type)))&& (n.title+" "+n.artist).toLowerCase().includes(q)&& (!favoriteMode||favorites.includes(n.id)) ); document.getElementById("list").innerHTML= data.map(card).join("")|| '<div class="empty">کوئی نعت نہیں ملی۔</div>'; } function renderReciters(){ document.getElementById("reciters").innerHTML= reciters.map(name=>` <div class="reciter" onclick="chooseReciter('${name}')"> <div class="pic">🎙️</div> <h3>${name}</h3> <small>نعتیں سنیں</small> </div>`).join(""); } function chooseReciter(name){ selectedReciter=name; separateView=true; type="All"; favoriteMode=false; document.getElementById("search").value=""; document.getElementById("homeSections").style.display="none"; document.getElementById("reciterBackBar").style.display="block"; document.getElementById("listTitle").textContent=name+" کی نعتیں"; render(); window.scrollTo({top:0,behavior:"smooth"}); } function backToHome(){ selectedReciter=""; separateView=false; type="All"; favoriteMode=false; document.getElementById("search").value=""; document.querySelectorAll(".category").forEach((b,idx)=>b.classList.toggle("active",idx===0)); document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; document.getElementById("listTitle").textContent="✨ تمام نعتیں"; render(); } function setType(t,btn){ selectedReciter=""; favoriteMode=false; document.getElementById("search").value=""; document.querySelectorAll(".category").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); document.getElementById("listTitle").textContent= t==="All"?"تمام نعتیں":t==="Naat"?"نعت شریف":t==="Hamd"?"حمد":t==="Durood"?"درود شریف":t==="Manqabat"?"منقبت":t+" کی نعتیں"; if(t==="All"){ separateView=false; document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; }else{ separateView=true; document.getElementById("homeSections").style.display="none"; document.getElementById("reciterBackBar").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); } type=t; render(); } function favorite(id){ favorites.includes(id) ?favorites=favorites.filter(x=>x!==id) :favorites.push(id); localStorage.setItem("hpFavorites",JSON.stringify(favorites)); render(); } function showFavorites(){ selectedReciter=""; separateView=false; document.getElementById("reciterBackBar").style.display="none"; document.getElementById("homeSections").style.display="block"; type="All";favoriteMode=true; document.getElementById("search").value=""; document.getElementById("listTitle").textContent="❤️ پسندیدہ نعتیں"; render(); document.getElementById("listTitle").scrollIntoView({behavior:"smooth"}); }
+let currentSongIndex=-1;
+function getYoutubeId(rawUrl){
+  try{
+    const u=new URL(rawUrl);
+    if(u.hostname.includes("youtu.be")) return u.pathname.split("/").filter(Boolean)[0]||"";
+    if(u.searchParams.get("v")) return u.searchParams.get("v");
+    const parts=u.pathname.split("/").filter(Boolean);
+    const key=parts.findIndex(x=>["embed","shorts","live"].includes(x));
+    return key>=0?(parts[key+1]||""):"";
+  }catch(e){return "";}
+}
+function playSong(i){
+  if(i<0||i>=naats.length)return;
+  const n=naats[i];
+  const videoId=getYoutubeId(n.url);
+  if(!videoId){alert("اس نعت کا YouTube لنک درست نہیں ہے۔");return;}
+  currentSongIndex=i;
+  document.getElementById("playerTitle").textContent=n.title;
+  document.getElementById("playerArtist").textContent=n.artist+" • "+n.type;
+  const frame=document.createElement("iframe");
+  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&controls=1&rel=0&playsinline=1";
+  frame.title=n.title;
+  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  const box=document.getElementById("playerVideo");
+  box.replaceChildren(frame);
+  document.getElementById("playerDock").scrollIntoView({behavior:"smooth",block:"end"});
+}
+function nextSong(){if(currentSongIndex>=0)playSong((currentSongIndex+1)%naats.length);}
+function previousSong(){if(currentSongIndex>=0)playSong((currentSongIndex-1+naats.length)%naats.length);}
+function closeSongPlayer(){
+  document.getElementById("playerVideo").innerHTML='<div style="height:100%;display:grid;place-items:center;color:#f0d58c;font-size:25px;">🎧</div>';
+  document.getElementById("playerTitle").textContent="اپنی پسند کی نعت چلائیں";
+  document.getElementById("playerArtist").textContent="HAMARA PYARA ISLAM";
+  currentSongIndex=-1;
+}
+
+ renderReciters(); render();
+</script>
+</body>
+</html>

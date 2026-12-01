@@ -11,166 +11,136 @@
 
 <style>
 *{box-sizing:border-box}
-html,body{
- margin:0;min-height:100%;background:#020b08;
- color:#fff;font-family:Arial,sans-serif;overflow-x:hidden
-}
-#canvas{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:1;pointer-events:none
-}
+html,body{margin:0;min-height:100%;background:#020b08;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+#canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
 .home{
- position:relative;z-index:2;min-height:100vh;width:100%;
- display:flex;flex-direction:column;justify-content:center;
- align-items:center;text-align:center;padding:24px;
- background:radial-gradient(ellipse at center,rgba(13,65,43,.5),rgba(0,0,0,.28) 65%)
+position:relative;z-index:2;min-height:100vh;width:100%;
+display:flex;flex-direction:column;justify-content:center;
+align-items:center;text-align:center;padding:24px;
+background:radial-gradient(ellipse at center,rgba(13,65,43,.5),rgba(0,0,0,.28) 65%)
 }
 
-/* Animated text */
-.animated-text{
- text-transform:uppercase;
- letter-spacing:.25em;
- display:inline-block;
- border:4px double rgba(255,255,255,.35);
- border-width:4px 0;
- padding:1.5em 0;
- width:min(95%,650px);
- margin:0 auto;
- color:rgba(255,255,255,.35);
- font:400 1em/1.5 Neuton,serif;
-}
-.animated-text span{
- font:700 clamp(32px,8vw,65px)/1.2 Oswald,sans-serif;
- letter-spacing:0;
- padding:.25em 0;
- display:block;
- margin:0 auto;
- text-shadow:0 0 80px rgba(255,255,255,.5);
- background:url(https://i.ibb.co/RDTnNrT/animated-text-fill.png) repeat-y;
- -webkit-background-clip:text;
- background-clip:text;
- -webkit-text-fill-color:transparent;
- animation:aitf 25s linear infinite;
- transform:translate3d(0,0,0);
- -webkit-backface-visibility:hidden;
+/* Home page animated name */
+.home-name{
+font:700 clamp(38px,9vw,68px)/1.2 Oswald,sans-serif;
+background:url(https://i.ibb.co/RDTnNrT/animated-text-fill.png) repeat-y;
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:aitf 25s linear infinite;
+text-shadow:0 0 30px rgba(255,255,255,.15);
 }
 @keyframes aitf{
- 0%{background-position:0% 50%}
- 100%{background-position:100% 50%}
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
 }
-.welcome{
- color:#f2dfae;font-size:clamp(18px,4vw,24px);
- margin-top:20px;text-shadow:0 0 12px #d9b65b
-}
-.tag{
- margin-top:18px;line-height:2;color:#e7dfc7;font-size:14px
-}
-.line{
- width:130px;height:2px;margin:22px auto;
- background:linear-gradient(90deg,transparent,#f0d58c,transparent)
-}
-.buttons{
- display:flex;gap:13px;flex-wrap:wrap;
- justify-content:center;margin-top:24px
-}
+
+.line{width:130px;height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#f0d58c,transparent)}
+.tag{margin-top:18px;line-height:2;color:#e7dfc7;font-size:14px}
+
+.buttons{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .btn{
- padding:13px 24px;border:2px solid #d9b65b;
- color:#f5d98e;border-radius:30px;text-decoration:none;
- font-weight:bold;background:rgba(3,24,15,.82);
- font-size:14px;cursor:pointer;transition:.25s;
- box-shadow:0 0 13px #d9b65b33
+padding:13px 24px;border:2px solid #d9b65b;color:#f5d98e;
+border-radius:30px;text-decoration:none;font-weight:bold;
+background:rgba(3,24,15,.82);font-size:14px;cursor:pointer;
+transition:.25s;box-shadow:0 0 13px #d9b65b33
 }
 .btn:hover{transform:translateY(-3px);box-shadow:0 0 22px #d9b65b88}
-.btn.main{
- background:linear-gradient(135deg,#e4c575,#ad8436);
- color:#102317
-}
+.btn.main{background:linear-gradient(135deg,#e4c575,#ad8436);color:#102317}
+
 .owner-panel{
- display:none;width:min(360px,100%);margin-top:25px;
- padding:20px;background:rgba(5,30,20,.94);
- border:1px solid #d9b65b;border-radius:20px;
- box-shadow:0 0 25px #d9b65b33;
- animation:panelIn .4s ease both
+display:none;width:min(360px,100%);margin-top:25px;padding:20px;
+background:rgba(5,30,20,.94);border:1px solid #d9b65b;
+border-radius:20px;box-shadow:0 0 25px #d9b65b33;
+animation:panelIn .4s ease both
 }
-@keyframes panelIn{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
+@keyframes panelIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .owner-panel.show{display:block}
 .owner-photo{
- display:block;width:150px;height:150px;max-width:65vw;
- object-fit:cover;border-radius:50%;margin:0 auto 14px;
- border:3px solid #e5c66f;
- box-shadow:0 0 22px #d9b65b88;
- animation:float 3s ease-in-out infinite
+display:block;width:150px;height:150px;max-width:65vw;
+object-fit:cover;border-radius:50%;margin:0 auto 14px;
+border:3px solid #e5c66f;box-shadow:0 0 22px #d9b65b88;
+animation:float 3s ease-in-out infinite
 }
-@keyframes float{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
-}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .owner-name{font-size:22px;color:#f3d88b;margin:8px 0}
 .owner-caption{font-size:13px;color:#ddd;line-height:1.8}
 .whatsapp-link{
- display:inline-flex;align-items:center;justify-content:center;
- width:48px;height:48px;border-radius:50%;
- background:#25D366;color:white;text-decoration:none;
- margin-top:12px;font-size:27px;
- box-shadow:0 0 15px #25D36666;transition:.25s
+display:inline-flex;align-items:center;justify-content:center;
+width:48px;height:48px;border-radius:50%;
+background:#25D366;color:white;text-decoration:none;
+margin-top:12px;font-size:27px;box-shadow:0 0 15px #25D36666;
+transition:.25s
 }
 .whatsapp-link:hover{transform:scale(1.12)}
 .whatsapp-link svg{width:27px;height:27px;fill:white}
-.footer{
- margin-top:28px;color:#d4dfd5;font-size:12px;line-height:2
-}
+.footer{margin-top:28px;color:#d4dfd5;font-size:12px;line-height:2}
 
-/* Intro animation */
+/* Show Naats intro */
 #islamicIntro{
- display:none;position:fixed;inset:0;z-index:10;
- overflow:hidden;
- background:radial-gradient(ellipse at 50% 38%,#176047 0%,#06271c 48%,#020b08 100%)
+display:none;position:fixed;inset:0;z-index:10;overflow:hidden;
+background:radial-gradient(ellipse at 50% 38%,#176047 0%,#06271c 48%,#020b08 100%)
 }
 #islamicIntro.show{display:block}
 #islamicIntro:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));
- pointer-events:none
+content:"";position:absolute;inset:0;
+background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));
+pointer-events:none
 }
-#particles{
- position:absolute;inset:0;width:100%;height:100%;
- z-index:2;pointer-events:none
+#particles{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* New intro text animation */
+.intro-text{
+position:absolute;z-index:3;top:18%;left:50%;
+transform:translateX(-50%);width:94%;
+text-align:center;text-transform:uppercase;
+letter-spacing:.25em;color:rgba(255,255,255,.65);
+font:400 14px/1.8 Neuton,serif;
+border:4px double rgba(255,255,255,.35);
+border-width:4px 0;padding:1.2em 0;
+animation:fadeIn 1.5s ease both
 }
-.intro-title{
- position:absolute;z-index:3;top:25%;left:50%;
- transform:translateX(-50%);width:94%;text-align:center;
- color:#f5d98e;font-size:clamp(25px,6vw,43px);
- font-weight:900;line-height:1.5;
- text-shadow:0 0 10px #e7c66d,0 0 28px #d9a83c;
- animation:introGlow 1.8s ease-in-out infinite alternate
+.intro-text span{
+font:700 clamp(30px,8vw,62px)/1.3 Oswald,sans-serif;
+letter-spacing:0;display:block;margin:10px auto;
+padding:.2em 0;
+background:url(https://i.ibb.co/RDTnNrT/animated-text-fill.png) repeat-y;
+-webkit-background-clip:text;background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:aitf 25s linear infinite
 }
-@keyframes introGlow{
- from{filter:brightness(.85);transform:translateX(-50%) scale(1)}
- to{filter:brightness(1.3);transform:translateX(-50%) scale(1.035)}
+.intro-welcome{
+display:block;margin-top:15px;
+font:700 clamp(20px,5vw,30px)/1.5 Oswald,sans-serif;
+letter-spacing:.3em;color:#f5d98e;
+text-shadow:0 0 15px #e7c66d,0 0 30px #d9a83c;
+animation:introGlow 2s ease-in-out infinite alternate
 }
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes introGlow{from{filter:brightness(.85)}to{filter:brightness(1.3)}}
+
 .intro-emblem{
- position:absolute;z-index:2;left:50%;top:58%;
- transform:translate(-50%,-50%);
- font-size:clamp(100px,30vw,220px);
- filter:drop-shadow(0 0 25px #e4c575);
- animation:float 3s ease-in-out infinite
+position:absolute;z-index:2;left:50%;top:68%;
+transform:translate(-50%,-50%);
+font-size:clamp(75px,20vw,150px);
+filter:drop-shadow(0 0 25px #e4c575);
+animation:float 3s ease-in-out infinite
 }
 .intro-sub{
- position:absolute;z-index:3;bottom:12%;width:100%;
- text-align:center;color:#fff0c5;font-size:15px;
- text-shadow:0 0 15px #e4c575
+position:absolute;z-index:3;bottom:8%;width:100%;
+text-align:center;color:#fff0c5;font-size:15px;
+text-shadow:0 0 15px #e4c575
 }
+
 @media(max-width:480px){
- .home{padding:22px 14px}
- .buttons{flex-direction:column;width:min(300px,100%)}
- .btn{width:100%}
- .animated-text{letter-spacing:.1em;padding:1em 0}
+.home{padding:22px 14px}
+.buttons{flex-direction:column;width:min(300px,100%)}
+.btn{width:100%}
+.intro-text{top:17%;letter-spacing:.12em;padding:1em 0}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -181,189 +151,137 @@ html,body{
 
 <main class="home" id="homePage">
 
-  <p class="animated-text">
-    𝗶𝘀𝗹𝗮𝗺 𝗶𝘀 𝘁𝗵𝗲 𝗯𝗲𝘀𝘁 𝗖𝘂𝗹𝘁𝘂𝗿𝗲 𝗶𝗻 𝘁𝗵𝗲 𝗪𝗼𝗿𝗹𝗱
-    <span>Hamara❧Piyara❧iSLAM</span>
-    — Ｗｅｌｃｏｍｅ —
-  </p>
+<div class="home-name">HAMARA<br>PYARA ISLAM</div>
 
-  <div class="welcome">نعتیں، حمد اور درود شریف ❤️</div>
+<div class="line"></div>
 
-  <div class="line"></div>
+<div class="tag">نعتیں، حمد اور درود شریف ❤️🕌</div>
 
-  <div class="tag">
-    Open Website and Enjoy Naats ❤️🕌
-  </div>
+<div class="buttons">
+<button class="btn" id="ownerButton" type="button">👤 Website Owner</button>
+<button class="btn main" type="button" onclick="startIslamicIntro()">🕌 Show Naats</button>
+</div>
 
-  <div class="buttons">
-    <button class="btn" id="ownerButton" type="button">
-      👤 Website Owner
-    </button>
+<section class="owner-panel" id="ownerPanel">
+<img class="owner-photo" src="https://ubaidullah272.github.io/umrani-tv-new/ubaid.jpg" alt="Website Owner">
+<h2 class="owner-name">Ubaidullah BaLoch</h2>
+<p class="owner-caption">Welcome To HAMARA PYARA ISLAM ❤️</p>
 
-    <button class="btn main" type="button" onclick="startIslamicIntro()">
-      🕌 Show Naats
-    </button>
-  </div>
+<a class="whatsapp-link" href="https://wa.me/923702866763" target="_blank" rel="noopener" aria-label="WhatsApp">
+<svg viewBox="0 0 32 32">
+<path d="M16 .5A15.5 15.5 0 0 0 2.7 24l-2 7.3 7.5-2A15.5 15.5 0 1 0 16 .5zm0 28.3a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.5 1.2 1.2-4.4-.3-.5A12.8 12.8 0 1 1 16 28.8zm7-9.6c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.1 6.5 5.7 3.8 1.5 3.8 1 4.5.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+</svg>
+</a>
+</section>
 
-  <section class="owner-panel" id="ownerPanel">
-
-    <img class="owner-photo"
-    src="https://ubaidullah272.github.io/umrani-tv-new/ubaid.jpg"
-    alt="Website Owner">
-
-    <h2 class="owner-name">Ubaidullah BaLoch</h2>
-
-    <p class="owner-caption">
-      Welcome To HAMARA PYARA ISLAM ❤️
-    </p>
-
-    <a class="whatsapp-link"
-       href="https://wa.me/923702866763"
-       target="_blank"
-       rel="noopener"
-       aria-label="Contact Website Owner on WhatsApp">
-
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 .5A15.5 15.5 0 0 0 2.7 24l-2 7.3 7.5-2A15.5 15.5 0 1 0 16 .5zm0 28.3a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.5 1.2 1.2-4.4-.3-.5A12.8 12.8 0 1 1 16 28.8zm7-9.6c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.1 6.5 5.7 3.8 1.5 3.8 1 4.5.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
-      </svg>
-
-    </a>
-
-  </section>
-
-  <div class="footer">
-    ❤️ Welcome To HAMARA PYARA ISLAM ❤️<br>
-    اللہ تعالیٰ ہم سب کو دین کی خدمت کی توفیق عطا فرمائے۔ آمین 🤲
-  </div>
+<div class="footer">
+❤️ Welcome To HAMARA PYARA ISLAM ❤️<br>
+اللہ تعالیٰ ہم سب کو دین کی خدمت کی توفیق عطا فرمائے۔ آمین 🤲
+</div>
 
 </main>
 
 <section id="islamicIntro" aria-label="Islamic welcome animation">
-  <canvas id="particles"></canvas>
+<canvas id="particles"></canvas>
 
-  <div class="intro-title">
-    Welcome To<br>
-    HAMARA PYARA ISLAM ❤️
-  </div>
+<div class="intro-text">
+ISLAM IS THE BEST CULTURE IN THE WORLD
 
-  <div class="intro-emblem">☪️</div>
+<span>Hamara❧Piyara❧iSLAM</span>
 
-  <div class="intro-sub">
-    🌙 Preparing Islamic Collection... 🌙
-  </div>
+<div class="intro-welcome">— ＷＥＬＣＯＭＥ —</div>
+</div>
+
+<div class="intro-emblem">☪️</div>
+
+<div class="intro-sub">🌙 Preparing Islamic Collection... 🌙</div>
 </section>
 
 <script>
 const ownerButton=document.getElementById('ownerButton');
-
 ownerButton.addEventListener('click',()=>{
- document.getElementById('ownerPanel').classList.toggle('show');
+document.getElementById('ownerPanel').classList.toggle('show');
 });
 
 let introTimer=null,particleFrame=null,particles=[];
-
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 
 function resizeParticles(){
- const d=window.devicePixelRatio||1;
- canvas.width=innerWidth*d;
- canvas.height=innerHeight*d;
- canvas.style.width=innerWidth+'px';
- canvas.style.height=innerHeight+'px';
- ctx.setTransform(d,0,0,d,0,0);
+const d=window.devicePixelRatio||1;
+canvas.width=innerWidth*d;
+canvas.height=innerHeight*d;
+canvas.style.width=innerWidth+'px';
+canvas.style.height=innerHeight+'px';
+ctx.setTransform(d,0,0,d,0,0);
 }
 
 function startParticles(){
- resizeParticles();
- particles=Array.from({length:75},()=>({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
-  s:1.5+Math.random()*3,
-  v:.3+Math.random()*1.2,
-  dr:(Math.random()-.5)*.7,
-  a:Math.random()*6.28
- }));
- if(particleFrame)cancelAnimationFrame(particleFrame);
- drawParticles();
+resizeParticles();
+particles=Array.from({length:75},()=>({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+s:1.5+Math.random()*3,
+v:.3+Math.random()*1.2,
+dr:(Math.random()-.5)*.7,
+a:Math.random()*6.28
+}));
+if(particleFrame)cancelAnimationFrame(particleFrame);
+drawParticles();
 }
 
 function drawParticles(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
-
- for(const p of particles){
-  p.y-=p.v;
-  p.x+=p.dr;
-  p.a+=.025;
-
-  if(p.y<-8){
-   p.y=innerHeight+8;
-   p.x=Math.random()*innerWidth;
-  }
-
-  ctx.save();
-  ctx.translate(p.x,p.y);
-  ctx.rotate(p.a);
-  ctx.fillStyle='rgba(245,213,133,.88)';
-  ctx.shadowColor='#e8c66b';
-  ctx.shadowBlur=12;
-  ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*2);
-  ctx.restore();
- }
-
- particleFrame=requestAnimationFrame(drawParticles);
+ctx.clearRect(0,0,innerWidth,innerHeight);
+for(const p of particles){
+p.y-=p.v;p.x+=p.dr;p.a+=.025;
+if(p.y<-8){p.y=innerHeight+8;p.x=Math.random()*innerWidth}
+ctx.save();
+ctx.translate(p.x,p.y);
+ctx.rotate(p.a);
+ctx.fillStyle='rgba(245,213,133,.88)';
+ctx.shadowColor='#e8c66b';
+ctx.shadowBlur=12;
+ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*2);
+ctx.restore();
+}
+particleFrame=requestAnimationFrame(drawParticles);
 }
 
 function stopParticles(){
- if(particleFrame)cancelAnimationFrame(particleFrame);
- particleFrame=null;
- ctx.clearRect(0,0,innerWidth,innerHeight);
+if(particleFrame)cancelAnimationFrame(particleFrame);
+particleFrame=null;
+ctx.clearRect(0,0,innerWidth,innerHeight);
 }
 
 function startIslamicIntro(){
- document.getElementById('homePage').style.display='none';
- document.getElementById('islamicIntro').classList.add('show');
- startParticles();
-
- clearTimeout(introTimer);
-
- introTimer=setTimeout(()=>{
-  stopParticles();
-  location.href='naats.html';
- },3200);
+document.getElementById('homePage').style.display='none';
+document.getElementById('islamicIntro').classList.add('show');
+startParticles();
+clearTimeout(introTimer);
+introTimer=setTimeout(()=>{
+stopParticles();
+location.href='naats.html';
+},3200);
 }
 
 window.addEventListener('resize',()=>{
- if(document.getElementById('islamicIntro').classList.contains('show')){
-  resizeParticles();
- }
+if(document.getElementById('islamicIntro').classList.contains('show'))resizeParticles();
 });
 </script>
 
 <script type="module">
-import TubesCursor from
-"https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
-
+import TubesCursor from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
 try{
- const app=TubesCursor(document.getElementById('canvas'),{
-  tubes:{
-   colors:['#d9b65b','#00d9a6','#f0d58c'],
-   lights:{
-    intensity:180,
-    colors:['#d9b65b','#00e0a0','#fff0b0','#168c5c']
-   }
-  }
- });
-
- document.body.addEventListener('click',()=>{
-  if(app&&app.tubes){
-   app.tubes.setColors(['#d9b65b','#00d9a6','#f0d58c']);
-  }
- });
-
-}catch(e){
- console.warn('Animated background unavailable',e);
+const app=TubesCursor(document.getElementById('canvas'),{
+tubes:{
+colors:['#d9b65b','#00d9a6','#f0d58c'],
+lights:{intensity:180,colors:['#d9b65b','#00e0a0','#fff0b0','#168c5c']}
 }
+});
+document.body.addEventListener('click',()=>{
+if(app&&app.tubes)app.tubes.setColors(['#d9b65b','#00d9a6','#f0d58c']);
+});
+}catch(e){console.warn('Animated background unavailable',e)}
 </script>
 
 </body>
